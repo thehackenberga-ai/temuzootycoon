@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temuzoo Tycoon</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <h1>🦁 Temuzoo Tycoon</h1>
+      <div id="stats">
+        <span class="stat" title="Cash on hand">💰 <b id="stat-cash">0</b></span>
+        <span class="stat" title="Visitors in the zoo">🧍 <b id="stat-visitors">0</b></span>
+        <span class="stat" title="Zoo rating (0-100)">⭐ <b id="stat-rating">0</b></span>
+        <span class="stat" title="Animals">🐾 <b id="stat-animals">0</b></span>
+        <span class="stat" title="Day">📅 Day <b id="stat-day">1</b></span>
+        <span class="stat" id="clock">🕗 08:00</span>
+      </div>
+      <div id="speed-controls">
+        <button data-speed="0" class="speed-btn">⏸</button>
+        <button data-speed="1" class="speed-btn active">▶</button>
+        <button data-speed="2" class="speed-btn">▶▶</button>
+        <button data-speed="4" class="speed-btn">▶▶▶</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <aside id="toolbar">
+        <div class="tool-group">
+          <h3>Build</h3>
+          <button class="tool" data-tool="path" title="Cost: $5 / tile">🟫 Path</button>
+          <button class="tool" data-tool="fence" title="Cost: $10 / tile">🚧 Fence</button>
+          <button class="tool" data-tool="bulldoze" title="Refund some cost">⛏ Bulldoze</button>
+        </div>
+        <div class="tool-group">
+          <h3>Amenities</h3>
+          <button class="tool" data-tool="food" title="Food stand: $200">🍔 Food Stand</button>
+          <button class="tool" data-tool="drink" title="Drink stand: $150">🥤 Drink Stand</button>
+          <button class="tool" data-tool="toilet" title="Restroom: $120">🚻 Restroom</button>
+          <button class="tool" data-tool="bench" title="Bench: $40">🪑 Bench</button>
+          <button class="tool" data-tool="tree" title="Decoration: $25">🌳 Tree</button>
+        </div>
+        <div class="tool-group">
+          <h3>Animals</h3>
+          <div id="animal-list"></div>
+        </div>
+      </aside>
+
+      <div id="canvas-wrap">
+        <canvas id="game"></canvas>
+        <div id="tooltip" class="hidden"></div>
+      </div>
+
+      <aside id="inspector">
+        <div id="inspector-empty" class="muted">Click a tile or animal to inspect it.</div>
+        <div id="inspector-content" class="hidden"></div>
+      </aside>
+    </main>
+
+    <div id="toast-wrap"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/animals.js"></script>
+  <script src="js/visitors.js"></script>
+  <script src="js/zoo.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
